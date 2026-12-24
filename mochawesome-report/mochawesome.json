@@ -1,0 +1,157 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-24T15:39:58.000Z",
+    "end": "2026-12-24T15:40:04.430Z",
+    "duration": 6430,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "722c65cf-d1d9-4f47-af42-d4961d55df13",
+      "title": "",
+      "fullFile": "D:\\Bootcamp\\Tugas\\Pertemuan9\\test\\belajar.test.js",
+      "file": "\\test\\belajar.test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9ff20209-1521-48c9-8cad-267fdb28bf11",
+          "title": "Belajar Bareng Web UI Automation",
+          "fullFile": "D:\\Bootcamp\\Tugas\\Pertemuan9\\test\\belajar.test.js",
+          "file": "\\test\\belajar.test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Belajar Bareng Web UI Automation\"",
+              "fullTitle": "Belajar Bareng Web UI Automation \"before all\" hook in \"Belajar Bareng Web UI Automation\"",
+              "timedOut": false,
+              "duration": 963,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "driver = await new Builder().forBrowser(\"chrome\").build();\nawait driver.manage().window().maximize();",
+              "err": {},
+              "uuid": "7fa3bd77-13ef-473a-a0b8-1d965071fa94",
+              "parentUUID": "9ff20209-1521-48c9-8cad-267fdb28bf11",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Belajar Bareng Web UI Automation\"",
+              "fullTitle": "Belajar Bareng Web UI Automation \"after all\" hook in \"Belajar Bareng Web UI Automation\"",
+              "timedOut": false,
+              "duration": 748,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "if (driver) await driver.quit();",
+              "err": {},
+              "uuid": "113d8717-1b65-41c7-8a29-206ff63621da",
+              "parentUUID": "9ff20209-1521-48c9-8cad-267fdb28bf11",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Login with valid credentials",
+              "fullTitle": "Belajar Bareng Web UI Automation Login with valid credentials",
+              "timedOut": false,
+              "duration": 1838,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get(\"https://belajar-bareng.onrender.com/\");\nawait driver\n  .wait(until.elementLocated(By.id(\"username\")), 5000)\n  .sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"password\")).sendKeys(\"belajarbareng\");\nawait driver.findElement(By.id(\"sign-in-submit\")).click();\nawait driver.wait(until.urlContains(\"/users\"), 5000);\nconst heading = await driver.wait(\n  until.elementLocated(By.xpath(\"//*[contains(text(), 'List Users')]\")),\n  5000\n);\nassert.strictEqual(await heading.isDisplayed(), true);",
+              "err": {},
+              "uuid": "6bd64bd7-9cef-45c3-a7d9-71ff28df3109",
+              "parentUUID": "9ff20209-1521-48c9-8cad-267fdb28bf11",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Add a new user",
+              "fullTitle": "Belajar Bareng Web UI Automation Add a new user",
+              "timedOut": false,
+              "duration": 2865,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const username = \"AuraQAtess\"; // max 10 karakter\nconst age = \"22\";\nconst existingInputs = await driver.findElements(By.id(\"add-username\"));\nif (existingInputs.length === 0) {\n  const addNav = await driver.wait(\n    until.elementLocated(\n      By.xpath(\n        \"//*[self::button or self::a][contains(translate(normalize-space(.), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), 'add')]\"\n      )\n    ),\n    5000\n  );\n  await addNav.click();\n}\nconst addUserInput = await driver.wait(\n  until.elementLocated(By.id(\"add-username\")),\n  7000\n);\nawait addUserInput.sendKeys(username);\nawait driver.findElement(By.id(\"add-user-age\")).sendKeys(age);\nawait driver.findElement(By.id(\"submit-new-user\")).click();\ntry {\n  await driver.wait(until.alertIsPresent(), 2000);\n  await driver.switchTo().alert().accept();\n} catch (e) {}\nconst listBtn = await driver.findElements(By.id(\"add-user-list-button\"));\nif (listBtn.length > 0) await listBtn[0].click();\n// Cari semua elemen yang mengandung username dan ambil yang benar-benar tampil\nlet foundVisible = false;\nawait driver.wait(async function () {\n  const els = await driver.findElements(\n    By.xpath(`//*[contains(text(), '${username}')]`)\n  );\n  for (const el of els) {\n    try {\n      if (await el.isDisplayed()) {\n        await driver.executeScript(\n          \"arguments[0].scrollIntoView({block:'center'});\",\n          el\n        );\n        foundVisible = true;\n        return true;\n      }\n    } catch (err) {}\n  }\n  return false;\n}, 7000);\nif (!foundVisible) {\n  const bodyText = await driver.findElement(By.tagName(\"body\")).getText();\n  console.log(\"DEBUG URL:\", await driver.getCurrentUrl());\n  console.log(\"DEBUG BODY TEXT:\\n\", bodyText);\n}\nassert.strictEqual(foundVisible, true);",
+              "err": {},
+              "uuid": "c2b76762-1ae6-42e4-a438-0dd89546a546",
+              "parentUUID": "9ff20209-1521-48c9-8cad-267fdb28bf11",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "6bd64bd7-9cef-45c3-a7d9-71ff28df3109",
+            "c2b76762-1ae6-42e4-a438-0dd89546a546"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4703,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 10000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 10000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
